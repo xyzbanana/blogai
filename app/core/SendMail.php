@@ -4,8 +4,6 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 
-require  BASE_PATH.'/vendor/autoload.php';
-
 class SendMail {
 
     protected $subject ;
@@ -17,15 +15,15 @@ class SendMail {
 
         try {
             $mail->isSMTP();                                            
-            $mail->Host       = 'smtp-relay.brevo.com';                     
+            $mail->Host       = SMTP_HOST;                     
             $mail->SMTPAuth   = true;                                   
-            $mail->Username   = '757b21001@smtp-brevo.com';             
-            $mail->Password   = 'CcUrmzsL42gEN7VT';                         
+            $mail->Username   = SMTP_USER;             
+            $mail->Password   = SMTP_PASS;                         
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;         
-            $mail->Port       = 587;                                    
+            $mail->Port       = SMTP_PORT;                                    
 
             //Recipients
-            $mail->setFrom('sbasant12345@gmail.com', 'Basant');
+            $mail->setFrom(MAIL_FROM, MAIL_FROM_NAME);
             $mail->addAddress($email);                                  
 
             $mail->isHTML(true);                                        
@@ -35,7 +33,8 @@ class SendMail {
             $mail->send();
             return 1;
         } catch (Exception $e) {
-            echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+            error_log("Mailer Error: {$mail->ErrorInfo}");
+            return false;
         }
     }
 }
