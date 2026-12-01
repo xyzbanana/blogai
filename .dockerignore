@@ -1,0 +1,8 @@
+.git
+vendor
+node_modules
+uploads
+.env
+README.md
+blog_db.sql
+sessions.sql
